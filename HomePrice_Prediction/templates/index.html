@@ -1,0 +1,414 @@
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+    integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+    crossorigin="anonymous"></script>
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link type="text/css" href="../static/css/index.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <script>
+        {% for category, message in messages %}
+        Swal.fire({
+            icon: "{{ 'success' if category == 'success' else 'error' if category == 'danger' else 'info' if category == 'info' else 'warning' }}",
+            title: "{{ message }}",
+            showConfirmButton: false,
+            timer: 2000
+        });
+        {% endfor %}
+    </script>
+    {% endif %}
+    {% endwith %}
+
+    {# navbar #}
+    <nav class="navbar navbar-expand-lg bg-nav sticky-top">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+                aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+                <a class="navbar-brand txt-brand" href="#">HouseEstimator</a>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ">
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#about">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#features">Features</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#how it works">How it works</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#methodology">Methodology</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="/predict">Predict Now</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#contact">Contact Us</a>
+                    </li>
+
+                </ul>
+
+                <a class="btn btn-outline-light" type="link" href="/logout">LogOut</a>
+
+            </div>
+        </div>
+    </nav>
+
+    {#home banner#}
+    <div>
+        <div id="carouselExampleDark" class="carousel carousel-dark slide">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="10000">
+                    <img src="../static/img/bg1.jpg" class="d-block w-100 img-h" alt="...">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="head">Find Your Home's True Value</h5>
+                        <p class="para">No more guesswork. Our AI-powered home price prediction tool provides accurate,
+                            data-driven property valuations to help you make smarter decisions.</p>
+                    </div>
+                </div>
+            
+
+            <div class="carousel-item" data-bs-interval="2000">
+                <img src="../static/img/bg2.jpg" class="d-block w-100 img-h" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5 class="head">Take Control of Your Property Decisions.</h5>
+                    <p class="para-2">Our AI-powered insights help you estimate accurate home prices. Smarter buying,
+                        selling, and investing start with knowing your property's true value.</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="../static/img/bg3.jpg" class="d-block w-100 img-h" alt="...">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5 class="head">Unlock the True Value of Your Home</h5>
+                    <p class="para-3">Our machine learning model provides accurate home price predictions, helping you
+                        make
+                        smarter choices when buying, selling, or investing in property.</p>
+                </div>
+            </div>
+
+
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    
+
+    {#About#}
+    <div>
+        <div id="about" style="margin-top:50px;margin-bottom:30px;">
+            <h2 style="text-align:center;">About Us</h2>
+            <p style="text-align:center;" </p>
+            <h6 style="text-align:center;">Empowering Smarter Property Decisions</h6>
+        </div>
+        <div class="card mb-3 mt-2" style="max-width:100%; height:340px;border:none;background-color:white;">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="static/img/about.jpg" class="img-fluid rounded-start"
+                        style="max-height: 350px; width: 100%; object-fit: cover;" alt="...">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">Our Vision</h5>
+                        <p class="card-text">Our platform uses advanced machine learning algorithms that analyze
+                            multiple
+                            property features, such as location, size, neighborhood trends, and market conditions. This
+                            isn’t
+                            just a rough estimate; it’s a dynamic model that delivers accurate and real-time home price
+                            predictions tailored to your property.</p>
+
+                        <h6 class="card-title">What we do</h6>
+                        <p class="card-text">We provide a data-driven platform that helps homeowners, buyers, and
+                            investors
+                            understand and predict property values. Our tool goes beyond basic calculators by offering
+                            reliable, AI-powered home price predictions that enable smarter buying, selling, and
+                            investment
+                            decisions.<small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    {#feature section#}
+
+    <div id="features" style="margin-top:30px;margin-bottom:30px;">
+        <h2 style="text-align:center;">Why Choose HomeEstimator?</h2>
+        <p style="text-align:center;">Empowering smarter property decisions</p>
+        <h6 style="text-align:center;">Features</h6>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/icon.jpg" class="card-img-top" alt="An icon representing property insights"
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Accurate Price Estimates</h5>
+                    <p class="card-text">Get AI-powered predictions that analyze location, size, and market trends to
+                        provide precise home price estimates.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/icon2.jpg" class="card-img-top" alt="An icon representing data analysis"
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Market Trend Analysis</h5>
+                    <p class="card-text">Stay updated with real-time property market insights to make better buying or
+                        selling decisions.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/icon3.jpg" class="card-img-top" alt="An icon representing home management"
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Compare Properties</h5>
+                    <p class="card-text">Easily compare multiple homes based on location, features, and predicted values
+                        for informed choices.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/icon4.jpg" class="card-img-top" alt="An icon representing property worth"
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Know Your Home's Worth</h5>
+                    <p class="card-text">Understand the true value of your property with AI-driven insights to guide
+                        selling or investing decisions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {#How it works#}
+    <div id="how it works" style="margin-top:30px;margin-bottom:30px;">
+        <h2 style="text-align:center;">Simple steps to get your Home Price Prediction</h2>
+        <p style="text-align:center;">Making property valuation easy</p>
+        <h6 style="text-align:center;">How it works</h6>
+    </div>
+
+    <div class="card mb-3" style="max-width:100%;">
+        <div class="row g-0" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 class="card-title">Step-1: Share Property Details</h5>
+                    <p class="card-text">Tell us about your property. We need details like location, size, number of
+                        rooms, and amenities to create a personalized prediction. This information forms the base of our
+                        analysis.</p>
+                </div>
+
+                <div class="card-body">
+                    <h5 class="card-title">Step-2: Our AI Analyzes the Data</h5>
+                    <p class="card-text">Once you provide the property details, our advanced machine learning algorithm
+                        gets to work. It compares your data against thousands of properties and market trends to
+                        generate accurate predictions.</p>
+                </div>
+
+                <div class="card-body">
+                    <h5 class="card-title">Step-3: Get Your Price Report</h5>
+                    <p class="card-text">In just seconds, our system generates a detailed home price report. This report
+                        highlights the estimated value and the key factors influencing your property’s price.</p>
+                </div>
+
+                <div class="card-body">
+                    <h5 class="card-title">Step-4: Make Smarter Decisions</h5>
+                    <p class="card-text">With your property valuation in hand, you can confidently decide whether to
+                        buy, sell, or invest. Our insights give you the knowledge to make smarter real estate decisions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <img src="static/img/work.jpg" class="img-fluid rounded-start" alt="...">
+            </div>
+        </div>
+    </div>
+
+
+
+    {# Methadology #}
+    <div id="methodology" style="margin-top:50px;margin-bottom:30px;">
+        <h2 style="text-align:center;">Our Methodology</h2>
+        <p style="text-align:center;">How we predict your home price with precision</p>
+        <h6 style="text-align:center;">The Science Behind Our Predictions</h6>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/m1.jpg" class="card-img-top" alt="An icon representing a data funnel and analysis."
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Data Collection & Curation</h5>
+                    <p class="card-text">We gather large-scale property data from diverse sources, including listings,
+                        market reports, and historical records. The data is cleaned and updated regularly for maximum
+                        accuracy.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/m2.jpg" class="card-img-top" alt="An icon representing a brain or neural network."
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Machine Learning Model</h5>
+                    <p class="card-text">Our core engine uses advanced ML algorithms to analyze property features such
+                        as location, size, amenities, and neighborhood trends, uncovering patterns that drive accurate
+                        predictions.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/m3.jpg" class="card-img-top"
+                    alt="An icon representing personalized data and a user profile."
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Personalized Prediction</h5>
+                    <p class="card-text">By inputting your property details, our model fine-tunes the analysis to
+                        provide a highly personalized home price estimate tailored to your specific property.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/m4.jpg" class="card-img-top"
+                    alt="An icon representing charts and financial growth."
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Continuous Improvement</h5>
+                    <p class="card-text">Our system continuously learns from new market data, ensuring the predictions
+                        remain up-to-date and highly accurate in changing real estate environments.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/m5.jpg" class="card-img-top"
+                    alt="An icon representing charts and financial growth."
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Market Trend Analysis</h5>
+                    <p class="card-text">We track real estate market movements and economic indicators to provide
+                        insights that reflect both current and emerging property trends.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/m6.jpg" class="card-img-top"
+                    alt="An icon representing charts and financial growth."
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Feature-Based Adjustments</h5>
+                    <p class="card-text">The model adjusts predictions by considering unique features like parking
+                        space, furnishing, nearby facilities, and property condition to refine accuracy.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/m7.jpg" class="card-img-top"
+                    alt="An icon representing charts and financial growth."
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Geographic Insights</h5>
+                    <p class="card-text">Location is everything in real estate. Our model factors in neighborhood
+                        quality, connectivity, and local demand to refine property valuations.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card" style="height:100%;border:4px solid #70510f74;background-color: #b38e3f1d;">
+                <img src="static/img/m8.jpg" class="card-img-top"
+                    alt="An icon representing charts and financial growth."
+                    style="width:80px;height:80px;margin-left:auto;margin-right:auto;margin-top:20px;">
+                <div class="card-body">
+                    <h5 class="card-title">Transparency & Trust</h5>
+                    <p class="card-text">We ensure predictions are explainable and transparent, giving users confidence
+                        in the accuracy and fairness of their home price estimates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {# contact #}
+    <div id="contact" class="card text-center">
+        <div class="card-body">
+            <h3 class="card-title">Contact Us</h3>
+            <p class="card-text">We're committed to helping you on your career journey.</p>
+            <a href="#" class="btn btn-primary" style="background-color: #70510f74;">Contact Us</a>
+        </div>
+    </div>
+
+
+    {#footer#}
+    <footer class="bg-nav text-center text-lg-start">
+        <div class="text-center p-3" style="background-color:#70510f74;color:white">2025 PaySense. All rights reserved.
+
+        </div>
+    </footer>
+
+
+</body>
+
+</html>

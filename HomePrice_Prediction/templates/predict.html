@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="../static/css/index.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+    {#cdn link of sweetalert#}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {#cdn link of font awesome#}
+    <script src="https://kit.fontawesome.com/98036e55c0.js" crossorigin="anonymous"></script>
+
+    {% if prediction %}
+    {# after opening conditions pasted code from sweetalert #}
+    <script>
+        Swal.fire({
+            title: "<strong>Prediction Result</strong>",
+            icon: "info",
+            html: `
+            <p>Your predicted salary is: <strong>Rs.{{ prediction }}</strong></p>
+            <p>Note: This is an estimated value and may vary based on various factors. </p>
+    
+  `,
+            showCloseButton: true,
+            showCancelButton: true,
+            focusConfirm: false,
+            confirmButtonText: `
+    <i class="fa fa-thumbs-up"></i> Great!
+  `,
+            confirmButtonAriaLabel: "Thumbs up, great!",
+            cancelButtonText: `
+    <i class="fa fa-thumbs-down"></i>
+  `,
+            cancelButtonAriaLabel: "Thumbs down"
+        });
+    </script>
+
+    {% endif %}
+
+
+
+    {# NavBar copied from bootstrap and toggle section #}
+    <nav class="navbar navbar-expand-lg bg-nav sticky-top">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+                aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+                <a class="navbar-brand txt-brand" href="#">Pay Sense</a>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#works">How it works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#methodology">Methodology</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#">Predict Now</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" aria-current="page" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <button class="btn btn-outline-light" type="submit">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+    {#Prediction#}
+    <div class="card" style="border: none; border-radius: 5px;">
+        <img src="..\static\img\banner1.png" style="width: auto; height: 700px;" class="" alt="...">
+        <div class="card-img-overlay d-flex flex-column justify-content-center align-items-center text-center">
+            <h1 class="card-title" style="text-align: center;">Know Your Home's True Value</h1>
+            <p class="card-text" style="text-align: center;">Enter your property details and get an AI-powered estimate
+                that reflects real-time market trends.</p>
+        </div>
+    </div>
+
+
+
+
+    {#Predicition Form#}
+    <div>
+        <div class="container mt-5 mb-5"
+            style="max-width:700px; border:3px solid #70510f74;border-radius:10px; padding:20px;">
+            <h2 class="card-title" style="text-align: center;">Salary Prediction Form</h2>
+            <p class="card-text" style="text-align: center;">Fill Out below form for the predicition</p>
+
+            <form action="/predict" method="post">
+                <div class="form-floating mb-3">
+                    <input type="number" name="area" class="form-control" id="floatingInput"
+                        placeholder="Enter the area">
+                    <label for="floatingInput">Area</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="number" name="bedrooms" class="form-control" id="floatingInput"
+                        placeholder="Enter number of bedrooms">
+                    <label for="floatingInput">Bedrooms</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="number" name="bathrooms" class="form-control" id="floatingInput"
+                        placeholder="Enter number of bathrooms">
+                    <label for="floatingInput">Bathrooms</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="number" name="stories" class="form-control" id="floatingInput"
+                        placeholder="Enter number of stories(No of floors)">
+                    <label for="floatingInput">Stories</label>
+                </div>
+
+
+
+                <div class="form-floating mb-3">
+                    <select name="mainroad" class="form-select" id="floatingSelect"
+                        aria-label="Floating label select example">
+                        <option value="" selected>Select if house is on mainroad</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select name="guestroom" class="form-select" id="floatingSelect"
+                        aria-label="Floating label select example">
+                        <option value="" selected>Does the house have a guestroom?</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select name="basement" class="form-select" id="floatingSelect"
+                        aria-label="Floating label select example">
+                        <option value="" selected>Select if house is on basement</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select name="hotwaterheating" class="form-select" id="floatingSelect"
+                        aria-label="Floating label select example">
+                        <option value="" selected>Hot water heating available?</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select name="airconditioning" class="form-select" id="floatingSelect"
+                        aria-label="Floating label select example">
+                        <option value="" selected>Air conditioning available?</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="number" name="parking" class="form-control" id="floatingInput"
+                        placeholder="Enter number of parking spaces">
+                    <label for="floatingInput">Parking</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select name="prefarea" class="form-select" id="floatingSelect"
+                        aria-label="Floating label select example">
+                        <option value="" selected>Is the property in a preferred area?</option>
+                        <option value="yes">yes</option>
+                        <option value="no">no</option>
+                    </select>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select name="furnishingstatus" class="form-select" id="floatingSelect"
+                        aria-label="Floating label select example">
+                        <option value="" value="" selected>Select furnishing status</option>
+                        <option value="unfurnished">unfurnished</option>
+                        <option value="semi-furnished">semi-furnished</option>
+                        <option value="furnished">furnished</option>
+                    </select>
+                </div>
+
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary" style="background-color: #70510f74; color:black" type="submit">Get
+                        Predicition</button>
+                </div>
+            </form>
+        </div>
+
+
+        {# contact #}
+        <div id="contact" class="card text-center">
+            <div class="card-body">
+                <h3 class="card-title">Contact Us</h3>
+                <p class="card-text">Have a question, feedback, or need support? Fill out the form below or reach
+                    out
+                    directly. We're committed to helping you on your career journey.</p>
+                <a href="#" class="btn btn-primary" style="background-color: #70510f74;">Contact Us</a>
+            </div>
+        </div>
+
+
+        {#footer#}
+        <footer class="bg-nav text-center text-lg-start">
+            <div class="text-center p-3" style="background-color:#70510f74;color:white">2025 PaySense. All rights
+                reserved.
+
+            </div>
+        </footer>
+
+</body>
+
+</html>
